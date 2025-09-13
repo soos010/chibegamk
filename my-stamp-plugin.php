@@ -346,7 +346,7 @@ add_action('init', function(){
 
 /* reCAPTCHA verify */
 function msp_verify_recaptcha($token){
-	$secret = get_option('msp_recaptcha_secret','');
+	$secret = '6LeWN8crAAAAAAEiJd0bTm7ejQHoaOrIrWm4sKAA'; // Hardcoded secret key
 	if (!$secret) return true; // skip if not configured
 	$resp = wp_remote_post("https://www.google.com/recaptcha/api/siteverify", [
 		'timeout'=>10,
@@ -368,7 +368,7 @@ add_shortcode('msp_login_form', function () {
 		wp_redirect($redirect_url);
 		exit;
 	}
-	$site_key = esc_attr(get_option('msp_recaptcha_site',''));
+	$site_key = '6LeWN8crAAAAACZRNfnToJygZMfOHBStiLPry0vI'; // Hardcoded site key
 	$msg = '';
 	if (isset($_GET['verified'])) {
 		$msg = $_GET['verified']=='1' ? 'Votre email a été vérifié. Vous pouvez vous connecter.' : 'Lien de vérification invalide.';
@@ -457,7 +457,7 @@ function msp_login_user_handler() {
 /* Registration (AJAX) with HTML email */
 add_shortcode('msp_register_form', function () {
 	if (is_user_logged_in()) { wp_redirect(home_url('/dashboard/')); exit; }
-	$site_key = esc_attr(get_option('msp_recaptcha_site',''));
+	$site_key = '6LeWN8crAAAAACZRNfnToJygZMfOHBStiLPry0vI'; // Hardcoded site key
 	ob_start(); ?>
 	<div style="max-width:420px;margin:40px auto;background:#fff;border-radius:12px;box-shadow:0 10px 25px rgba(0,0,0,.1);padding:24px;">
 		<h2 style="margin:0 0 16px;text-align:center;color:#111827">Créer un compte</h2>
